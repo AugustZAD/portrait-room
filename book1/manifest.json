@@ -1,0 +1,458 @@
+{
+  "mae": {
+    "outfits": {
+      "alder_cove_epilogue_lounge": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "alder_cove_inn_yukata": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "aquarium_heels_date": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "condo_dinner_apron": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "condo_post_bath_lounge": {
+        "poses": {
+          "hand_pressed_to_mouth": "hand_pressed_to_mouth",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "divorce_negotiation_armor": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "may_expo_reunion_author": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "midnight_home_cardigan": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "midtown_first_date_casual": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "orchid_hotel_bathrobe": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "sept_expo_breakout_style": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "upstate_inlaw_dutiful": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "westchester_everyday_default": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "mother_in_law": {
+    "outfits": {
+      "estate_hosting_default": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "mediation_formal_suit": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "mae_husband": {
+    "outfits": {
+      "upstate_weekend_polo": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "condo_evening_shirtsleeves": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "corporate_weekday_default": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "stella": {
+    "voice": "lyra",
+    "expressions": [
+      "neutral_calm",
+      "avoiding_eyes",
+      "bitter_smile",
+      "bright_grin",
+      "clenched_jaw",
+      "cold_dismissal",
+      "cold_fury",
+      "deadpan",
+      "disbelief",
+      "distant_gaze",
+      "downcast",
+      "drained",
+      "flustered_blush",
+      "forced_calm",
+      "forced_smile",
+      "glaring",
+      "guarded",
+      "holding_back_tears",
+      "hollow_stare",
+      "longing_gaze",
+      "lost_in_thought",
+      "masking_pain",
+      "nervous_tension",
+      "numb_blank",
+      "panicked",
+      "playful_grin",
+      "polite_smile",
+      "quiet_grief",
+      "shocked_wide_eyes",
+      "shy_blush",
+      "simmering_anger",
+      "smitten_smile",
+      "sneering",
+      "soft_smile",
+      "startled",
+      "stunned_blank",
+      "suspicious_squint",
+      "tearful",
+      "teasing_smirk",
+      "tender_gaze",
+      "tight_lipped",
+      "warm_smile",
+      "wary_side_eye",
+      "weary_smile",
+      "wry_smile"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "outfits": {
+      "may_expo_reunion_spring": {
+        "poses": {
+          "stand": "stand",
+          "shoulders_slumped": "shoulders_slumped",
+          "rubbing_neck": "rubbing_neck",
+          "wiping_tears": "wiping_tears"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "alder_cove_home_epilogue": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "alder_cove_inn_yukata": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "alder_cove_town_hall_workwear": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "aquarium_secret_date": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "brooklyn_midnight_loungewear": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "campus_indie_default": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "condo_sleepover_pajamas": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "midtown_first_date_dress": {
+        "poses": {
+          "stand": "stand",
+          "wiping_tears": "wiping_tears"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "orchid_hotel_bathrobe": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "sept_expo_utility_jacket": {
+        "poses": {
+          "stand": "stand",
+          "fist_clenched": "fist_clenched"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "westchester_overnight_dress": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    }
+  }
+}
