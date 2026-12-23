@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Stealing His Muse · 动态立绘预览</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:13px -apple-system,"PingFang SC",sans-serif;color:#eef}
+#stage{position:fixed;inset:0;transition:background .3s}
+body.bg-dark #stage{background:radial-gradient(ellipse at 50% 35%,#2b3550,#0e1220 70%)}
+body.bg-light #stage{background:radial-gradient(ellipse at 50% 35%,#ffffff,#dfe5ef 75%)}
+body.bg-game #stage{background:#223 url(../bg_game.webp) center/cover no-repeat}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;left:12px;top:12px;width:262px;max-height:calc(100vh - 24px);overflow:auto;padding:12px;border-radius:14px;background:rgba(14,18,30,.86);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.08);z-index:5}
+#panel h1{font-size:14px;margin:0 0 8px;letter-spacing:.2px}
+.sec{margin:8px 0;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.sec:has(#outfit-row[style*="none"]){display:none}
+.sec:has(#pose-row[style*="none"]){display:none}
+.sec-t{font-size:11.5px;font-weight:600;color:#9eb3e6;margin:0 0 7px;letter-spacing:.3px}
+.sec-sub{font-size:11px;color:rgba(220,230,255,.62);margin:7px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.row+.row{margin-top:6px}
+button{flex:1 1 auto;padding:6px 8px;border:0;border-radius:8px;background:#2c3650;color:#eef;cursor:pointer;font:inherit;font-size:12.5px}
+button.on{background:#5a7cff;color:#fff}button:hover{filter:brightness(1.15)}
+.row.ex button{flex:1 1 22%;padding:5px 4px;font-size:12px}
+.row.looks button{flex-basis:46%}
+.looks small{display:block;font-size:11px;color:#ffe1ab}
+.looks .on small{color:white}
+details.sec summary{list-style:none;cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center;margin:0}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary::after{content:"▸";opacity:.65;transition:transform .15s}
+details.sec[open] summary{margin-bottom:8px}
+details.sec[open] summary::after{transform:rotate(90deg)}
+label{display:block;margin-top:6px;opacity:.9;font-size:12px}input[type=range]{width:100%;margin-top:3px}
+#perf-btn{position:fixed;right:12px;top:12px;padding:6px 12px;border:0;border-radius:10px;background:rgba(14,18,30,.82);color:#eef;cursor:pointer;font:12px -apple-system,"PingFang SC",sans-serif;z-index:6;backdrop-filter:blur(6px)}#perf-btn.on{background:#5a7cff}#perf{position:fixed;right:12px;top:46px;max-width:340px;padding:10px 12px;border-radius:12px;background:rgba(10,14,24,.84);font:11.5px ui-monospace,Menlo,monospace;line-height:1.55;z-index:5;white-space:pre-wrap;word-break:break-word;display:none}#perf.show{display:block}
+#dialog{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(760px,92vw);padding:16px 22px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(28,22,48,.88),rgba(14,12,28,.92));border:1px solid rgba(255,220,240,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);z-index:4;display:none}
+#dialog .name{display:inline-block;margin:-30px 0 6px;padding:4px 14px;border-radius:10px;background:#b24c7a;color:#fff;font-weight:600}
+#dialog .txt{font-size:16px;line-height:1.6;color:#fff}
+body.dlg #dialog{display:block}
+#err{position:fixed;left:50%;top:40%;transform:translateX(-50%);color:#f88;z-index:9}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+[data-act],#actions button{min-height:44px}
+[data-act]:disabled{background:#343741;color:#a6acba;cursor:not-allowed;filter:none}
+body:has([data-pose="fist_clenched"].on) #screen #overlay{top:1060px}
+@media(prefers-reduced-motion:no-preference){#screen #overlay{transition:top 180ms ease-out}}
+</style><link rel="stylesheet" href="../gameui/story.css?v=70f80e593518ca16"><meta name="robots" content="noindex"><link rel="stylesheet" href="../mobile.css?v=01bd322913d4ffde"></head>
+<body class="bg-game">
+<div id="stage"><canvas id="cv"></canvas>
+  <div id="screen" lang="en">
+    <button id="next" aria-label="Next line" disabled></button>
+    <button id="restart" aria-label="Restart" title="Restart"></button>
+    <button id="auto" aria-pressed="false" aria-label="Auto play" title="Auto play"></button>
+    <button id="volume" aria-pressed="false" aria-label="Mute" title="Mute"></button>
+    <div id="overlay">
+      <div id="dialog" aria-live="polite"><div class="name"></div><div class="txt" id="dlgtxt"></div></div>
+      <button id="choice" hidden></button>
+    </div>
+  </div>
+</div>
+<button id="toggle" aria-controls="panel" aria-expanded="true">收起</button>
+<div id="panel" hidden>
+
+  <h1>Stealing His Muse（Book 2）</h1>
+
+  <div class="sec">
+    <div class="sec-t">角色</div>
+    <div class="row looks" id="chars"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">换装</div>
+    <div class="row" id="outfit-row"></div>
+  </div>
+
+  <div class="sec" id="pose-row">
+    <div class="sec-t" id="pose-title">姿势</div>
+    <div class="row" id="pose-btns"></div>
+    <div class="sec-sub" id="pose-note" role="status"></div>
+    <div class="row" id="trans-row" role="group" aria-label="姿势过渡" style="display:none;align-items:center">
+      <span>过渡</span><button data-trans="cut">快切</button><button data-trans="astra">实时骨骼</button>
+    </div>
+
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">小动作</div>
+    <div id="actions" role="group" aria-label="小动作">
+      <button id="b-nod">点头</button><button id="b-tilt">歪头</button>
+    </div>
+
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">配音</div><div class="sec-sub" id="sample"></div>
+    <div class="row"><button id="b-voice" style="flex-basis:100%;background:#7a3e8e">▶ 试听英文配音（真口型）</button></div>
+    <div class="row"><button id="b-talk">说话（静音）</button></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">表情</div>
+    <div class="sec-sub">现在就能用 · 23 种</div>
+    <div class="row ex looks">
+      <button data-expr="neutral_calm" title="neutral_calm">平静</button>
+      <button data-expr="warm_smile" title="warm_smile">温暖的笑</button>
+      <button data-expr="tight_lipped" title="tight_lipped">抿紧嘴</button>
+      <button data-expr="numb_blank" title="numb_blank">麻木失神</button>
+      <button data-expr="quiet_grief" title="quiet_grief">无声的悲伤</button>
+      <button data-expr="cold_fury" title="cold_fury">冷怒</button>
+      <button data-expr="glaring" title="glaring">怒瞪</button>
+      <button data-expr="guarded" title="guarded">戒备</button>
+      <button data-expr="wary_side_eye" title="wary_side_eye">警惕地斜眼打量</button>
+      <button data-expr="suspicious_squint" title="suspicious_squint">怀疑地眯眼</button>
+      <button data-expr="startled" title="startled">吃了一惊</button>
+      <button data-expr="panicked" title="panicked">慌了</button>
+      <button data-expr="shy_blush" title="shy_blush">害羞脸红</button>
+      <button data-expr="tender_gaze" title="tender_gaze">温柔的注视</button>
+      <button data-expr="smitten_smile" title="smitten_smile">藏不住的心动笑</button>
+      <button data-expr="teasing_smirk" title="teasing_smirk">戏谑的坏笑</button>
+      <button data-expr="playful_grin" title="playful_grin">玩闹的笑</button>
+      <button data-expr="deadpan" title="deadpan">故意的面瘫脸</button>
+      <button data-expr="lost_in_thought" title="lost_in_thought">想事情出神</button>
+      <button data-expr="distant_gaze" title="distant_gaze">望向远处</button>
+      <button data-expr="avoiding_eyes" title="avoiding_eyes">躲闪视线</button>
+      <button data-expr="downcast" title="downcast">垂眼</button>
+      <button data-expr="shocked_wide_eyes" title="shocked_wide_eyes">震惊瞪大眼</button>
+    </div>
+    <div class="sec-sub" id="extraLooks">更多神态 · 22 种</div>
+    <div class="row ex looks">
+      <button data-expr="soft_smile" title="soft_smile">浅笑</button>
+      <button data-expr="polite_smile" title="polite_smile">客套的笑</button>
+      <button data-expr="weary_smile" title="weary_smile">疲惫的笑</button>
+      <button data-expr="drained" title="drained">精疲力竭</button>
+      <button data-expr="hollow_stare" title="hollow_stare">空洞的眼神</button>
+      <button data-expr="bitter_smile" title="bitter_smile">苦笑</button>
+      <button data-expr="nervous_tension" title="nervous_tension">紧张不安</button>
+      <button data-expr="flustered_blush" title="flustered_blush">窘迫脸红</button>
+      <button data-expr="longing_gaze" title="longing_gaze">渴望的注视</button>
+      <button data-expr="cold_dismissal" title="cold_dismissal">冷淡打发</button>
+      <button data-expr="stunned_blank" title="stunned_blank">懵住</button>
+      <button data-expr="disbelief" title="disbelief">难以置信</button>
+      <button data-expr="bright_grin" title="bright_grin">灿烂大笑</button>
+      <button data-expr="forced_smile" title="forced_smile">强撑的假笑</button>
+      <button data-expr="masking_pain" title="masking_pain">掩饰痛苦</button>
+      <button data-expr="wry_smile" title="wry_smile">无奈的笑</button>
+      <button data-expr="sneering" title="sneering">讥讽的冷笑</button>
+      <button data-expr="forced_calm" title="forced_calm">强装镇定</button>
+      <button data-expr="clenched_jaw" title="clenched_jaw">咬紧牙关</button>
+      <button data-expr="holding_back_tears" title="holding_back_tears">强忍眼泪</button>
+      <button data-expr="tearful" title="tearful">含泪</button>
+      <button data-expr="simmering_anger" title="simmering_anger">压着火</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">背景与显示</div>
+    <div class="sec-sub">背景</div>
+    <div class="row"><button data-bg="dark" class="on">深色</button><button data-bg="light">浅色</button><button data-bg="game">游戏场景</button></div>
+    <div class="sec-sub" id="frame-sub">画幅</div>
+    <div class="row" id="frame-row"><button id="b-half" class="on">半身</button><button id="b-full">全身</button></div>
+    <div class="sec-sub">画面选项</div>
+    <div class="row"><button id="b-dlg">游戏对话框</button><button id="b-wire">网格线框</button></div>
+  </div>
+
+</div>
+<div id="err" role="alert" style="overflow-wrap:anywhere;background:#121520"></div>
+<script>
+function fail(e){document.getElementById('err').textContent=e.message||String(e);console.error(e)}
+window.onerror=m=>document.getElementById('err').textContent=m
+window.onunhandledrejection=e=>fail(e.reason)
+</script>
+
+<!-- versions -->
+
+<script>const assetHashes={"professor_adam-academy_scholar_tweed.json": "0d404738d19528e7", "chloe-auction_power_gown-stand.json": "8216b6d3f27bc942", "lawrence_deville-suite_vested_command.json": "f8171eb7f2836c02", "ivy_shen-florence_dawn_rebirth.json": "42303eea20a22032", "professor_adam-academy_scholar_tweed-stand-rubbing_neck.json": "030ecba414131720", "ivy_shen-castle_vintage_gown-stand-tucking_hair.json": "9ed26d2c92520b00", "ivy_shen-academy_curator_daily-palm_out.json": "f0069d6dcb7a1524", "evan_lu-apartment_kitchen_apron.json": "156f8db99f0281eb", "ivy_shen-museum_confrontation_suit.json": "d0358f8e8c76dcd0", "chloe-auction_power_gown.json": "5f0fd08da0c4a934", "evan_lu-rescue_storm_coat-stand.json": "a18ca276c77b49c4", "lingyi_ye-seoul_soft_midi_dress.json": "fcdddc8c6b4b1a7b", "ivy_shen-hotel_assistant_sharps-hand_pressed_to_mouth.json": "a125d86053d710aa", "ivy_shen-island_verdigris_gown.json": "438936c4853c33a1", "evan_lu-apartment_kitchen_apron-stand.json": "716e43f1db0a2407", "liora_castro-island_evening_gown.json": "9a3f411c203098b6", "lingyi_ye.json": "a5e38a771141913e", "evan_lu-castle_fountain_evening.json": "31238b3ffead455b", "liora_castro.json": "4884cf24af76e71b", "ivy_shen-island_verdigris_gown-arms_folded.json": "e0d7e56407048303", "evan_lu-rescue_storm_coat.json": "f3b5ec5356e0f934", "zayn_wilson.json": "c36dcaa62b615b5d", "pierre-evening_travel_coat.json": "45d4fffe5b3a6b34", "shuyi_lin-florence_design_daily-stand.json": "b7626c6697fa8130", "ivy_shen-ventino_sick_shirtdress.json": "d09cd8b1d2f56baa", "pierre-executive_aide_suit.json": "97f59ed064bec951", "ivy_shen-hotel_assistant_sharps-stand-hand_pressed_to_mouth.json": "356744f8a4df45ad", "shuyi_lin-milan_club_chic.json": "a87beaa51584569b", "otto-gym_coach_kit-arms_folded.json": "72232ff4bd165559", "ivy_shen-gifted_couture_daydress.json": "1640a2296ba21034", "lawrence_deville-island_auction_tuxedo.json": "83234b82b5d9197d", "ivy_shen.json": "b0bf7abb4faa2319", "lawrence_deville-palace_dinner_velvet-stand.json": "e9797f221edaa8ea", "evan_lu-rescue_storm_coat-hand_half_raised.json": "ec9d067309e03d6f", "ivy_shen-suite_silk_nightwear-stand-wiping_tears.json": "98298b7f360858a9", "lawrence_deville-glasshouse_sharkskin_suit.json": "caa47b3416901c60", "lawrence_deville-dawn_shadow_overcoat-stand.json": "061e1128a0534f9c", "evan_lu-campus_rimless_courting-stand.json": "55ac8f805f32c65f", "evan_lu-castle_fountain_evening-stand.json": "a512eb0a6957e9a5", "zayn_wilson-palace_dinner_suit.json": "9685a74bdfb990ae", "ivy_shen-ventino_sick_shirtdress-fist_clenched.json": "0c23e4eb0a9d673a", "jiahe_chen.json": "8d6e10065deed003", "evan_lu-gym_pickup_trench-stand.json": "33098dbd28e7ac44", "lawrence_deville-castle_barathea_evening-stand.json": "25eb318360cf8a92", "ivy_shen-museum_confrontation_suit-stand-arms_folded.json": "b02c31bb0361a4c3", "pierre-evening_travel_coat-stand.json": "af046bceefafd518", "chloe.json": "9c4d82a98331a0b7", "evan_lu-gallery_collector_overcoat.json": "a2053b0c6b110157", "lawrence_deville-castle_barathea_evening.json": "65bf6039ea367b28", "ivy_shen-museum_confrontation_suit-arms_folded.json": "13ba62b77fa30c55", "ivy_shen-boxing_gym_kit.json": "f44e6fe901904467", "joel_berry.json": "c42fe3d40049f41f", "lawrence_deville-dawn_shadow_overcoat-hand_half_raised.json": "4fe846d8f1f60a69", "ivy_shen-castle_vintage_gown-tucking_hair.json": "30adde0711cb92f6", "lawrence_deville-glasshouse_sharkskin_suit-stand.json": "7646f0aa427100a0", "lawrence_deville-suite_midnight_lounge.json": "f9fab126d9a266cf", "sophia-florence_boho_chic-hand_pressed_to_mouth.json": "440668f47bd7f8fb", "ivy_shen-lakeside_pitch_tailoring-stand.json": "c0f8e4e31f8036f2", "lawrence_deville-florence_errand_trench.json": "9a2587b77839f8cb", "shuxing_shen-spoiled_heir_casual-small_shrug.json": "3763108bb3a8fc63", "ivy_shen-castle_vintage_gown.json": "56a9171bf7237ff7", "shuxing_shen-spoiled_heir_casual-stand.json": "97eb3e61efdefe25", "ivy_shen-boxing_gym_kit-stand.json": "fa270b4400ad723f", "zayn_wilson-boxing_gym_gear.json": "33977f1783eb71a8", "jiahe_chen-city_lawyer_suit.json": "0a544619f00b57ec", "ivy_shen-museum_confrontation_suit-stand-palm_out.json": "016c1e59b00a40f5", "lawrence_deville-academy_lecturer_doublebreasted-stand.json": "779d4b9db9dc8e02", "ivy_shen-suite_silk_nightwear-wiping_tears.json": "8d5704acd61296f1", "ivy_shen-academy_curator_daily-stand-palm_out.json": "016c1e59b00a40f5", "evan_lu-milan_velvet_cuban-stand.json": "bbc1d14f8fd06f56", "professor_adam-castle_gala_tuxedo.json": "59b3d79f07a73464", "ivy_shen-museum_confrontation_suit-stand-fist_clenched.json": "2b709229092d8d29", "lingyi_ye-seoul_soft_midi_dress-stand.json": "065427999e6c5800", "ivy_shen-milan_club_corset.json": "7f41354a57f275de", "ivy_shen-academy_curator_daily-stand-palm_to_chest.json": "f60628a6718ffd4b", "zayn_wilson-boxing_gym_gear-stand.json": "7d566b25b7a81916", "jiahe_chen-city_lawyer_suit-stand.json": "162830a187ef9d64", "zayn_wilson-palace_dinner_suit-stand.json": "24d50f4ded4ee939", "evan_lu-dawn_drive_blouson.json": "0cec24da615d9202", "lawrence_deville-palace_dinner_velvet.json": "6520004918c7e407", "evan_lu-gym_pickup_trench.json": "bdf388a736cc97bf", "evan_lu-milan_velvet_cuban.json": "a3150f242d47945c", "ivy_shen-hotel_assistant_sharps-palm_out.json": "47b198ddd82d2a31", "liora_castro-island_evening_gown-stand.json": "e08997009b0c79f8", "professor_adam-academy_scholar_tweed-rubbing_neck.json": "e23f6d3755ce6679", "ivy_shen-island_verdigris_gown-stand-arms_folded.json": "b02c31bb0361a4c3", "evan_lu-hotel_lobby_tailoring.json": "ecc2f426e0d64911", "joel_berry-red_room_smock.json": "5f7219467a5174ed", "professor_adam-academy_scholar_tweed-stand.json": "18645d6f25bcc7c6", "zayn_wilson-street_sports_car_casual-stand.json": "33532e4f2037f9c1", "shuyi_lin-florence_design_daily-wiping_tears.json": "4a7ec19f5b0c8f99", "evan_lu-izakaya_cashmere_date.json": "ac0f1b244029f966", "sophia-florence_boho_chic-stand.json": "324b94a229112307", "evan_lu-rescue_storm_coat-stand-hand_half_raised.json": "8ddc9336c80ec516", "ivy_shen-academy_curator_daily.json": "70ddcb5a4f55a239", "joel_berry-red_room_smock-stand.json": "bc200171d8e22f9d", "lawrence_deville-dawn_shadow_overcoat-stand-hand_half_raised.json": "545d81fd4c7523f5", "evan_lu.json": "2b60612512261771", "ivy_shen-ventino_sick_shirtdress-stand.json": "babd2965585bc486", "lawrence_deville-suite_vested_command-stand.json": "d212fcce7989a3c5", "lawrence_deville-academy_lecturer_doublebreasted.json": "4189c34220c61fe2", "shuyi_lin.json": "784f0a86a7f18808", "joel_berry-red_room_smock-fist_clenched.json": "e5cabd6ce96279a6", "lawrence_deville-museum_herringbone_coat-stand.json": "32e610d01a487fa0", "lawrence_deville.json": "4205cb9109800066", "sophia.json": "716ef22999d9d55b", "ivy_shen-milan_club_corset-stand.json": "bc56d9ceb892ffcd", "manifest.json": "27e4bcd4bf41ccbe", "ivy_shen-hotel_assistant_sharps-arms_folded.json": "a5772badc36bbf0d", "shuyi_lin-florence_design_daily-stand-wiping_tears.json": "c3005b5ddf4469b4", "ivy_shen-hotel_assistant_sharps-stand-palm_out.json": "016c1e59b00a40f5", "professor_adam-castle_gala_tuxedo-stand.json": "e8a6d00a72fec192", "ivy_shen-ventino_sick_shirtdress-stand-fist_clenched.json": "2b709229092d8d29", "evan_lu-dawn_drive_blouson-stand.json": "b77843555d7951d7", "evan_lu-campus_rimless_courting.json": "0c2a3c3db2477d7c", "otto.json": "8ca6e71a0c23f46d", "pierre.json": "9c077a4a458daa8f", "ivy_shen-apartment_cardigan_lounge.json": "4d933e5247af0bab", "pierre-executive_aide_suit-stand.json": "c2728708288007f7", "ivy_shen-suite_silk_nightwear.json": "a66eafdaf221a283", "ivy_shen-izakaya_date_knit-stand.json": "90ffe19f2155becf", "ivy_shen-apartment_cardigan_lounge-stand.json": "3e23bd48ec9b05c0", "sophia-florence_boho_chic-stand-hand_pressed_to_mouth.json": "c66c323b93df9df2", "evan_lu-hotel_lobby_tailoring-stand.json": "5f13cda4329d2539", "joel_berry-red_room_smock-stand-fist_clenched.json": "4046aaf1745588af", "professor_adam.json": "fd09323827caba4e", "ivy_shen-museum_confrontation_suit-stand.json": "568c55b5ca6ddfab", "ivy_shen-castle_vintage_gown-stand.json": "c02e290cecaca91b", "joel_berry-academy_heir_preppy.json": "43bee1078e7da5e8", "shuyi_lin-florence_design_daily.json": "2f8f947de53c79ed", "ivy_shen-gifted_couture_daydress-stand.json": "f2d79c91403532f9", "ivy_shen-island_verdigris_gown-stand.json": "a4eb202828e7b0b8", "ivy_shen-hotel_assistant_sharps-stand.json": "60b936039211ae9e", "lawrence_deville-night_pursuit_cashmere.json": "66b17817fab0944c", "fred_castro.json": "ca0992f4ba5dd723", "zayn_wilson-street_sports_car_casual.json": "ecc69261cf469b8c", "lawrence_deville-dawn_shadow_overcoat.json": "7855cb3929f1c03e", "ivy_shen-museum_confrontation_suit-fist_clenched.json": "2d3b16d6c4801ea9", "shuxing_shen-spoiled_heir_casual-stand-small_shrug.json": "a10417c552c7718c", "fred_castro-neapolitan_gala_suit.json": "838bc2e4806d895f", "evan_lu-island_ivory_tuxedo.json": "df317dcb1e907399", "evan_lu-island_ivory_tuxedo-stand.json": "d233edd41ecb69ef", "lawrence_deville-museum_herringbone_coat.json": "9baec30c4c411a1d", "fred_castro-neapolitan_gala_suit-stand.json": "ad7f7bb5359d0fe7", "lawrence_deville-suite_midnight_lounge-stand.json": "6ef99f554dcc90b3", "evan_lu-gallery_collector_overcoat-stand.json": "5c1dfb367a37b81b", "shuxing_shen-spoiled_heir_casual.json": "0cc9b10475a40359", "otto-gym_coach_kit-stand.json": "8ecac86dbd43dae4", "lawrence_deville-florence_errand_trench-stand.json": "7baefe354b68ad8a", "ivy_shen-rain_alley_trench.json": "da89da3e74273729", "ivy_shen-academy_curator_daily-palm_to_chest.json": "6ec6737e0e9388ae", "joel_berry-academy_heir_preppy-stand.json": "acc217f16ae5babe", "ivy_shen-hotel_assistant_sharps.json": "099847d2abb7e39f", "ivy_shen-florence_dawn_rebirth-stand.json": "c172bdc607dfb7b6", "ivy_shen-izakaya_date_knit.json": "3dbe0fac01b002db", "ivy_shen-rain_alley_trench-stand.json": "9686fc2cc54b1f5d", "ivy_shen-academy_curator_daily-stand.json": "b16fb09f981c65b6", "ivy_shen-lakeside_pitch_tailoring.json": "63034329edcd5b67", "shuxing_shen.json": "6a9e7f0a74cf86f4", "shuyi_lin-milan_club_chic-stand.json": "bfe1c03d342583df", "otto-gym_coach_kit.json": "fabe3d9bbd2e5e17", "lawrence_deville-island_auction_tuxedo-stand.json": "07616c43b7385ca3", "sophia-florence_boho_chic.json": "05ae33879a012a88", "ivy_shen-museum_confrontation_suit-palm_out.json": "ccc1040a189e5711", "ivy_shen-hotel_assistant_sharps-stand-arms_folded.json": "b02c31bb0361a4c3", "evan_lu-izakaya_cashmere_date-stand.json": "2341e35e5a04b16a", "ivy_shen-suite_silk_nightwear-stand.json": "32f7893fb93681de", "lawrence_deville-night_pursuit_cashmere-stand.json": "f37240bf852b57e9"};function k2dAsset(path){const u=new URL(path,location.href),v=assetHashes[u.pathname.split('/').pop()];if(v)u.searchParams.set('v',v);return u.href}</script>
+<script src="../k2d-assets.js?v=ce07b54a655c063f"></script>
+<script src="./player.js?v=803478d1d2a041fd"></script>
+<script type="module" src="./preview.js?v=09f5e6b2dd111d6b"></script>
+<header id="top"><a href="../">‹ 书单</a><button id="prev" aria-label="上一位">‹</button><button id="current">载入中</button><button id="forward" aria-label="下一位">›</button></header><nav id="dock"></nav><span id="loading" role="status">加载中…</span><script src="../mobile.js?v=868e95d5699df394"></script></body></html>

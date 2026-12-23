@@ -1,0 +1,30 @@
+:root{--safe:env(safe-area-inset-bottom,0px);--dock:calc(60px + var(--safe));--ink:#f6f0e9;--line:#ffffff20}
+body{background:#151518;color:var(--ink)}
+#toggle,#back-to-books,#panel h1,#panel .sec-t,#panel .ex+.sec-sub,#panel .sec:has(.ex) .sec-sub{display:none!important}
+#stage{bottom:var(--dock);width:min(100vw,calc((100dvh - var(--dock)) * .52));height:min(calc(100dvh - var(--dock)),217vw);aspect-ratio:auto}
+#screen :is(#auto,#volume,#restart){top:112px}
+#dock,#top,#panel{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:20;background:#19191eeb;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#top{top:0;padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;background:linear-gradient(#141419e6,#14141999);font-weight:600}
+#top a,#top button,#dock button{display:grid;place-items:center;min-height:46px;color:var(--ink);background:none;text-decoration:none;font-size:15px;padding:0 8px;flex:none;min-width:44px}
+#top button{font-size:24px}
+#current{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;font-size:15px}
+#dock{bottom:0;height:var(--dock);padding:6px 4px calc(6px + var(--safe));display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+#dock button{font-weight:500;padding:0;min-width:0}
+#panel{border:0;bottom:var(--dock);top:auto;padding:10px 12px 12px;max-height:min(38dvh,340px);border-radius:18px 18px 0 0;overscroll-behavior:contain;box-shadow:0 -6px 32px #0002}
+#panel .sec{padding:0;border:none;margin:0 0 6px;background:none}
+#panel .sec[hidden],#panel[hidden]{display:none!important}
+#panel .row button,#panel #actions button{min-height:44px;font-size:14px;background:#ffffff10;color:var(--ink);overflow-wrap:anywhere;border-radius:10px}
+#panel .row button.on,#panel #actions button.on,#dock button.on{background:#f0d4af;color:#271e16}
+#panel .row.ex button{flex-basis:30%}
+#panel .row button:disabled,#top button:disabled{opacity:.55}
+#panel .sec-sub{font-size:13px;color:#d5d3d1}
+#panel #pose-note:empty{display:none}
+#err:not(:empty){background:#201b1d;padding:14px;max-width:90%;overflow-wrap:anywhere}
+#loading{position:fixed;top:calc(58px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#17161ac9;padding:8px 18px;border-radius:24px;pointer-events:none;display:none}
+body[aria-busy=true] #loading,body:not([aria-busy]) #loading{display:block}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(orientation:landscape) and (max-height:600px){#panel,#dock,#top{left:auto;right:0;transform:none;width:49%}#panel{max-height:calc(100dvh - 115px)}#stage{right:49%;bottom:0;width:46.12dvh}}
+body:not(.dlg) #screen{visibility:hidden}
+#top #current{flex:1;display:block}
+#panel:has([data-outfit]:only-child:not([hidden])) #outfit-row:has(:only-child):after{content:"本角色仅有这一套服装";font-size:13px;color:#cecacf;flex-basis:100%;text-align:center}
+@media (orientation:portrait){#stage{top:env(safe-area-inset-top)}}

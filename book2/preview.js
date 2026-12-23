@@ -1,4 +1,4 @@
-import {startStory} from './story.js'
+import {startStory} from './story.js?v=d39b9766b6ab04c6'
 const $=id=>document.getElementById(id)
 const title=s=>s.replaceAll('_',' ').replace(/\b\w/g,x=>x.toUpperCase())
 const labels={hand_half_raised:'半举手',hand_pressed_to_mouth:'捂嘴',wiping_tears:'擦泪',stand:'站立',hand_to_forehead:'扶额',rubbing_neck:'摸脖子',head_tilted:'歪头',fist_clenched:'握拳',hanging_head:'低头',palm_to_chest:'手放胸前',chin_raised:'抬下巴',palm_out:'摊手',hands_clasped:'双手交握',arms_folded:'抱臂',small_shrug:'耸肩'}
@@ -215,9 +215,9 @@ function frame(key){
 }
 $('b-half').onclick=()=>frame('half')
 $('b-full').onclick=()=>frame('full')
-frame(query.get('frame')==='half'?'half':'full')
+frame(query.get('frame')==='full'?'full':'half')
 $('b-wire').onclick=()=>{$('cv').dataset.wire=$('b-wire').classList.toggle('on')}
-$('b-dlg').classList.add('on')
+$('b-dlg').classList.toggle('on',document.body.classList.contains('dlg'))
 $('b-dlg').onclick=()=>$('b-dlg').classList.toggle('on',document.body.classList.toggle('dlg'))
 let last=performance.now()
 function update(now){
